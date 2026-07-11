@@ -1,0 +1,440 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap');
+
+:root {
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono);
+  box-sizing: border-box;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* Theme definitions */
+.theme-matrix {
+  --bg: #000000;
+  --text: #00ff00;
+  --text-dim: #008800;
+  --primary: #00ff00;
+  --accent: #39ff14;
+  --cursor: #00ff00;
+  --border: #005500;
+  --glow: rgba(0, 255, 0, 0.45);
+  --selection-bg: #00ff00;
+  --selection-text: #000000;
+}
+
+.theme-ubuntu {
+  --bg: #300a24;
+  --text: #dfdbd2;
+  --text-dim: #8c7385;
+  --primary: #f07746;
+  --accent: #973c5b;
+  --cursor: #dfdbd2;
+  --border: #5e2750;
+  --glow: rgba(240, 119, 70, 0.3);
+  --selection-bg: #dfdbd2;
+  --selection-text: #300a24;
+}
+
+.theme-powershell {
+  --bg: #012456;
+  --text: #eeedf0;
+  --text-dim: #8ba4c7;
+  --primary: #ffda00;
+  --accent: #015c91;
+  --cursor: #eeedf0;
+  --border: #004d80;
+  --glow: rgba(255, 218, 0, 0.3);
+  --selection-bg: #ffda00;
+  --selection-text: #012456;
+}
+
+.theme-hacker {
+  --bg: #0c0c0c;
+  --text: #ffb000;
+  --text-dim: #a67300;
+  --primary: #ffb000;
+  --accent: #ffd700;
+  --cursor: #ffb000;
+  --border: #4a3300;
+  --glow: rgba(255, 176, 0, 0.4);
+  --selection-bg: #ffb000;
+  --selection-text: #0c0c0c;
+}
+
+.theme-catppuccin {
+  --bg: #1e1e2e;
+  --text: #cdd6f4;
+  --text-dim: #6c7086;
+  --primary: #b4befe;
+  --accent: #f5e0dc;
+  --cursor: #f5e0dc;
+  --border: #45475a;
+  --glow: rgba(180, 190, 254, 0.25);
+  --selection-bg: #b4befe;
+  --selection-text: #1e1e2e;
+}
+
+.theme-dracula {
+  --bg: #282a36;
+  --text: #f8f8f2;
+  --text-dim: #6272a4;
+  --primary: #bd93f9;
+  --accent: #50fa7b;
+  --cursor: #f8f8f2;
+  --border: #44475a;
+  --glow: rgba(189, 147, 249, 0.3);
+  --selection-bg: #bd93f9;
+  --selection-text: #282a36;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: black;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* CRT Screen Effects */
+.terminal-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  padding: 20px;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-y: auto;
+  overflow-x: hidden;
+  text-shadow: 0 0 4px var(--glow);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--bg);
+}
+
+.terminal-container::-webkit-scrollbar {
+  width: 8px;
+}
+.terminal-container::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+.terminal-container::-webkit-scrollbar-thumb {
+  background-color: var(--border);
+  border-radius: 4px;
+}
+
+/* CRT overlay Scanlines */
+.terminal-container::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 9999;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+/* CRT Screen Vignette & Flicker */
+.terminal-container::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: radial-gradient(circle, rgba(0,0,0,0) 60%, rgba(0,0,0,0.5) 100%);
+  z-index: 9998;
+  pointer-events: none;
+  animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.99; }
+  50% { opacity: 0.98; }
+  100% { opacity: 0.99; }
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+  text-shadow: none;
+}
+
+/* Live Status Bar */
+.status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px double var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.status-bar-section {
+  display: flex;
+  gap: 15px;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-accent {
+  color: var(--primary);
+}
+
+/* Terminal prompt & input */
+.prompt-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.prompt-prefix {
+  color: var(--primary);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.prompt-input-container {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  position: relative;
+}
+
+.prompt-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  width: 100%;
+  caret-color: var(--cursor);
+  caret-shape: block; /* Retro block cursor support */
+  text-shadow: 0 0 4px var(--glow);
+}
+
+/* Output lines */
+.output-line {
+  margin-bottom: 6px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  animation: fadeIn 0.1s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Formatting helpers for terminal output */
+.text-success { color: var(--primary); }
+.text-accent { color: var(--accent); }
+.text-dim { color: var(--text-dim); }
+.text-error { color: #ff5555; text-shadow: 0 0 4px rgba(255, 85, 85, 0.5); }
+.text-bold { font-weight: bold; }
+
+/* ASCII Clock container */
+.ascii-clock-container {
+  margin: 15px 0;
+  display: inline-block;
+  border: 1px solid var(--border);
+  padding: 15px;
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+/* ASCII Table formatting */
+.ascii-table {
+  border-collapse: collapse;
+  margin: 10px 0;
+  width: 100%;
+  max-width: 800px;
+}
+
+.ascii-table th, .ascii-table td {
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  text-align: left;
+}
+
+.ascii-table th {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.ascii-table tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Startup screen */
+.startup-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+  text-align: center;
+}
+
+.startup-logo {
+  color: var(--primary);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+/* Command Palette Overlay */
+.cmd-palette-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background-color: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 15vh;
+  z-index: 1000;
+}
+
+.cmd-palette {
+  background-color: var(--bg);
+  border: 2px solid var(--primary);
+  box-shadow: 0 0 20px var(--glow);
+  width: 90%;
+  max-width: 600px;
+  border-radius: 4px;
+  padding: 15px;
+  font-family: var(--font-mono);
+}
+
+.cmd-palette-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border);
+  outline: none;
+  color: var(--text);
+  font-family: var(--font-mono);
+  padding: 8px 12px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  border-radius: 2px;
+}
+
+.cmd-palette-list {
+  max-height: 250px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cmd-palette-item {
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 2px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cmd-palette-item.active {
+  background-color: var(--primary);
+  color: var(--bg);
+  text-shadow: none;
+}
+
+.cmd-palette-item.active .cmd-palette-desc {
+  color: var(--bg);
+}
+
+.cmd-palette-desc {
+  color: var(--text-dim);
+}
+
+/* Responsive design for Desktop and Mobile */
+pre {
+  font-family: var(--font-mono);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+@media (max-width: 768px) {
+  .terminal-container {
+    padding: 12px;
+    font-size: 14px;
+  }
+  
+  .status-bar {
+    font-size: 11px;
+    gap: 8px;
+  }
+  
+  .status-bar-section {
+    gap: 8px;
+    width: 100%;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  
+  .status-bar-section:last-child {
+    margin-bottom: 0;
+  }
+  
+  .prompt-line {
+    font-size: 14px;
+  }
+  
+  .prompt-input {
+    font-size: 14px;
+  }
+  
+  /* Scale down large ASCII block text to prevent line wrapping */
+  .startup-logo, 
+  .ascii-clock-container pre {
+    font-size: 2.2vw !important;
+    line-height: 1.2;
+  }
+  
+  .cmd-palette {
+    width: 95%;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .terminal-container {
+    padding: 8px;
+    font-size: 12px;
+  }
+  
+  .prompt-line, .prompt-input {
+    font-size: 12px;
+  }
+  
+  .startup-logo, 
+  .ascii-clock-container pre {
+    font-size: 2.8vw !important;
+    line-height: 1.1;
+  }
+  
+  .status-bar {
+    font-size: 10px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .status-bar-section {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
